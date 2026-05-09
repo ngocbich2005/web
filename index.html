@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunnie Coffee - Quán Cà Phê & Kem Mùa Hè</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Noto Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+ 
+  <style>
+       
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  font-family: 'Pacifico', cursive;
+
+  background: linear-gradient(90deg, 
+    #ffe066,  
+    #ff9f43,   
+    #38d39f    
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+        #greeting-box {
+            background-color: #F7FEE7; 
+            padding: 15px 20px;
+            border-radius: 12px;
+            border-left: 6px solid #84CC16; 
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(132, 204, 22, 0.1); 
+        }
+    </style>
+
+    
+    <link rel="stylesheet" href="styles/style.css">
+
+
+    <script>
+        function initPage() {
+            let today = new Date();
+            document.getElementById('current-date').innerText = "Hôm nay là: " + today.toLocaleDateString('vi-VN');
+            
+            let savedNote = localStorage.getItem("tempNote");
+            if (savedNote) {
+                document.getElementById('note').value = savedNote;
+                if (typeof countChars === "function") countChars();
+            }
+        }
+        window.onload = initPage;
+    </script>
+</head>
+<body>
+
+    <header>
+        <h1 class="shop-title">Sunnie Coffee</h1>
+        <p class="banner-subtitle">
+            Đánh tan nắng hè - Chill cùng Coffee & Kem
+        </p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">Giới Thiệu</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#calculator">Tính Tiền</a></li>
+            <li><a href="#booking">Đặt Bàn</a></li>
+            <li><a href="#contact">Liên Hệ</a></li>
+            
+            <li class="nav-theme">
+                <select id="topic" onchange="changeTheme()" title="Chọn giao diện">
+                    <option value="light">☀️ Chế độ Sáng</option>
+                    <option value="dark">🌙 Chế độ Tối</option>
+                </select>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        
+           
+        <section id="about">
+	     <div id="greeting-box">
+                <p id="current-date" class="highlight-text"></p>
+                <p>Chào mừng bạn đến với <span class="logo">Sunnie Coffee</span>! Trải nghiệm mùa hè rực rỡ và mát lạnh.</p>
+            </div>
+            <h2>Về Không Gian Sunnie</h2>
+            
+           <p> <span class="logo">Sunnie Coffee</span> - <b>điểm hẹn lý tưởng </b>cho những ngày nắng nóng, nơi sắc vàng chanh mùa hè mang đến không gian tươi mát và tràn đầy năng lượng.</p>
+            
+            <div class="image-container">
+                <img src="images/goc_checkin2.jpg" alt="Không gian mùa hè Sunnie Coffee" title="Không gian quán tươi mát">
+		<img src="images/goc_checkin1.jpg" alt="Không gian mùa hè Sunnie Coffee" title="Góc checkin đẹp mê ly">
+		<img src="images/goc_to_tuong.jpg" alt="Không gian mùa hè Sunnie Coffee" title="Thoả sức sáng tạo nghệ thuật">
+            </div>
+            
+            <h3>Tiện ích nổi bật</h3>
+            <ul class="feature-list">
+                <li>Phòng lạnh bật 24/7 siêu mát mẻ</li>
+                <li>Góc Nghệ Thuật: <b>Tô tượng giải trí, thư giãn</b> cực chill.</li>
+                <li>Góc sống ảo rực rỡ:
+                    <ol>
+                        <li>Bức tường Vàng Chanh check-in</li>
+                        <li>Góc cây xanh mát mắt</li>
+                    </ol>
+                </li>
+                <li>Wifi tốc độ cao miễn phí</li>
+                <li>Nhạc Tropical vui tươi</li>
+            </ul>
+        </section>
+
+        <section id="menu">
+            <h2>Menu Đa Dạng</h2>
+            <table id="price-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tên Món</th>
+                        <th>Giá (VNĐ)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="group-header"><td colspan="3">Cà Phê</td></tr>
+                    <tr><td>1</td><td>Cà Phê Sữa Đá Truyền Thống</td><td>35.000</td></tr>
+                    <tr><td>2</td><td>Cold Brew Xoài Dứa</td><td>55.000</td></tr>
+                    
+                    <tr class="group-header"><td colspan="3">Trà Sữa</td></tr>
+                    <tr><td>3</td><td>Trà Sữa Trân Châu Hoàng Kim</td><td>45.000</td></tr>
+                    <tr><td>4</td><td>Trà Sữa Oolong Lài Nhiệt Đới</td><td>40.000</td></tr>
+                    
+                    <tr class="group-header"><td colspan="3">Kem Dẻo Gelato</td></tr>
+                    <tr><td>5</td><td>Kem Gelato Dâu Tây Cam</td><td>45.000</td></tr>
+                    <tr><td>6</td><td>Kem Vanilla Việt Quất</td><td>40.000</td></tr>
+                    
+                    <tr class="group-header"><td colspan="3">Ăn Vặt Nhâm Nhi</td></tr>
+                    <tr><td>7</td><td>Bánh Mì Bơ Tỏi</td><td>25.000</td></tr>
+                    <tr><td>8</td><td>Khoai Tây Chiên Mắm Tỏi</td><td>35.000</td></tr>
+                    <tr><td>9</td><td>Khô Gà Lá Chanh</td><td>30.000</td></tr>
+			
+		    <tr class="group-header"><td colspan="4">Tô tượng</td></tr>
+                    <tr><td>7</td><td>Tượng nhỏ</td><td>25.000</td></tr>
+                    <tr><td>8</td><td>Tượng cỡ lớn</td><td>50.000</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="calculator">
+            <h2>Máy Tính Hóa Đơn Trực Tuyến</h2>
+            <div class="calc-box">
+                <div class="form-row">
+                    <label for="num1">Giá tiền món (VNĐ):</label>
+                    <input type="number" id="num1" placeholder="Ví dụ: 45000">
+                </div>
+                
+                <div class="form-row">
+                    <label for="num2">Số lượng / Giảm giá:</label>
+                    <input type="number" id="num2" placeholder="Nhập số...">
+                </div>
+
+                <div class="form-row">
+                    <label>Phép tính:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="op-add" name="operation" value="add"> <label for="op-add">Cộng phí</label>
+                        <input type="radio" id="op-sub" name="operation" value="sub"> <label for="op-sub">Giảm giá</label>
+                        <input type="radio" id="op-mul" name="operation" value="mul" checked> <label for="op-mul">Số lượng</label>
+                        <input type="radio" id="op-div" name="operation" value="div"> <label for="op-div">Chia bill</label>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn primary-btn" onclick="calculateBill()">Tính Toán</button>
+                
+                <p id="calc-result">Tổng: <span>0</span> VNĐ</p>
+                <span id="calc-error" class="error-text"></span>
+            </div>
+        </section>
+
+        <section id="booking">
+            <h2>Đặt Bàn & Đăng Ký</h2>
+            <form id="booking-form" onsubmit="return validateForm(event)">
+
+                <div class="form-row">
+                    <label for="fullname">Họ và tên (*):</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Nhập họ tên...">
+                    <span id="name-error" class="error-text"></span>
+                </div>
+
+                <div class="form-row">
+                    <label for="phone">Số điện thoại (*):</label>
+                    <input type="text" id="phone" name="phone" placeholder="Nhập số điện thoại...">
+                    <span id="phone-error" class="error-text"></span>
+                </div>
+
+                <div class="form-row">
+                    <label for="password">Mã ưu đãi (nếu có):</label>
+                    <input type="password" id="password" name="password" placeholder="Nhập mã...">
+                </div>
+		 <div class="form-row">
+                    <label for="branch">Cơ sở đặt bàn:</label>
+                    <select id="branch" name="branch">
+                        <option value="cs1">Cơ sở 1 - Lý Thường Kiệt</option>
+                        <option value="cs2">Cơ sở 2 - Nguyễn Văn Cừ</option>
+                    </select>
+                </div>
+		 <div class="form-row">
+                    <label>Hạng thẻ thành viên:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="member-new" name="member_type" value="new" checked> <label for="member-new">Chưa có thẻ</label>
+                        <input type="radio" id="member-vip" name="member_type" value="vip"> <label for="member-vip">Thẻ VIP (Giảm 10%)</label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label>Yêu cầu đặc biệt:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="vip" name="extras" value="vip"> <label for="vip">Bàn view cửa sổ </label>
+                        <input type="checkbox" id="decor" name="extras" value="decor"> <label for="decor">Ít đá </label>
+                        <input type="checkbox" id="statue" name="extras" value="statue"> <label for="statue">Đặt bàn tô tượng</label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="note">Ghi chú thêm:</label>
+                    <textarea id="note" name="note" rows="3" placeholder="Bạn có yêu cầu gì thêm không?" oninput="countChars()"></textarea>
+                    <span id="char-count" style="font-size: 0.9rem; color: #888;">Đã nhập: 0 ký tự</span>
+                </div>
+
+                <div class="form-actions">
+                    <input type="submit" value="Đặt bàn" class="btn primary-btn" name="submitBtn">
+                    <input type="reset" value="Huỷ" class="btn secondary-btn" name="resetBtn" onclick="resetErrors()">
+                </div>
+            </form>
+        </section>
+
+        <section id="contact">
+            <h2>Thông Tin Liên Hệ</h2>
+            <div class="contact-info">
+                <p><b>Địa chỉ:</b> số 123, đường Lý Thường Kiệt, TP Bắc Ninh, Bắc Ninh</p>
+                <p><b>Hotline:</b> 0909 123 456</p>
+                <p><b>Email:</b> sunniecoffee@gmail.com</p>
+                <p><b>Giờ mở cửa:</b> 07:00 - 22:30 (Thứ 2 - Chủ Nhật)</p>
+		<p>Theo dõi chúng tôi trên <a href="https://facebook.com" target="_blank">Facebook</a></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; Sunnie Coffee. Thưởng thức trọn vẹn mùa hè.</p>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+</body>
+</html>
